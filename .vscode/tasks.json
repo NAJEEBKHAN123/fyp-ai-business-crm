@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "CRM Frontend Dev Server",
+			"type": "shell",
+			"command": "npm run dev --prefix frontend",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "CRM Backend Dev Server",
+			"type": "shell",
+			"command": "PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

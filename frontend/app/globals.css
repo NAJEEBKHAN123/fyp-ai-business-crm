@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #132c3b;
+  --color-paper: #fbfaf7;
+  --font-sans: Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    margin: 0;
+  }
+}
