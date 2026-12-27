@@ -1,30 +1,35 @@
-const sampleLeads = [
-  { company: "Cedar & Thread", request: "Commerce platform", stage: "Requirements", color: "bg-blue-100 text-blue-800" },
-  { company: "Ridgeline Supply", request: "Inventory system", stage: "Proposal", color: "bg-amber-100 text-amber-800" },
-  { company: "Harbor Studio", request: "Client portal", stage: "New inquiry", color: "bg-slate-100 text-slate-700" },
+"use client";
+
+import { useState } from "react";
+
+const views = [
+  { tab: "Inquiry", title: "Design approval portal", note: "Mira · Studio manager", body: "“Can our clients approve designs without another email thread?”", next: "Ask who signs off on a design." },
+  { tab: "Discovery", title: "Approval rules", note: "Discovery call · Example notes", body: "One reviewer signs off per design. The studio still needs to decide whether an approval can be withdrawn.", next: "Confirm the revision policy with Mira." },
+  { tab: "Follow-up", title: "Confirm the project scope", note: "Account owner · Next conversation", body: "Send the studio a summary of the approval rules and ask Mira to check it before the team estimates the work.", next: "Prepare an estimate after scope confirmation." },
 ];
 
 export function CrmPreview() {
+  const [selected, select] = useState(0);
+  const view = views[selected];
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,.12)]">
-      <div className="flex h-11 items-center justify-between border-b border-slate-200 bg-slate-50 px-4">
-        <div className="flex items-center gap-1.5" aria-hidden="true"><i className="size-2 rounded-full bg-slate-300" /><i className="size-2 rounded-full bg-slate-300" /><i className="size-2 rounded-full bg-slate-300" /></div>
-        <span className="text-[10px] font-medium text-slate-500">Illustrative workspace · sample records</span>
-        <span className="grid size-6 place-items-center rounded-full bg-blue-100 text-[9px] font-bold text-blue-800">AB</span>
+    <figure className="overflow-hidden rounded-2xl border border-blue-200 bg-white text-slate-900 shadow-[0_18px_60px_-26px_#244aa3]">
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 bg-[#12285c] px-6 py-4 text-white">
+        <strong>Harbor Studio</strong><span className="text-xs text-blue-200">Interactive example</span>
+      </figcaption>
+      <div className="flex border-b border-blue-100 bg-blue-50/60 px-3" role="group" aria-label="Example workflow stage">
+        {views.map((item, index) => (
+          <button key={item.tab} type="button" aria-pressed={selected === index} onClick={() => select(index)}
+            className="flex-1 cursor-pointer border-b-2 border-transparent px-2 py-4 text-sm text-slate-600 hover:text-blue-800 aria-pressed:border-blue-600 aria-pressed:font-semibold aria-pressed:text-blue-800">
+            {item.tab}
+          </button>
+        ))}
       </div>
-      <div className="grid min-h-[350px] grid-cols-[145px_1fr] max-[600px]:grid-cols-1">
-        <aside className="border-r border-slate-200 bg-[#f9fafb] p-4 max-[600px]:hidden">
-          <div className="mb-6 flex items-center gap-2"><span className="grid size-6 place-items-center rounded bg-blue-700 text-[8px] font-extrabold text-white">CRM</span><span className="text-[10px] font-semibold">Workspace</span></div>
-          <div className="grid gap-1 text-[10px]"><span className="rounded bg-blue-50 px-2 py-2 font-semibold text-blue-800">Lead pipeline</span><span className="px-2 py-2 text-slate-500">Customers</span><span className="px-2 py-2 text-slate-500">Requirements</span><span className="px-2 py-2 text-slate-500">Proposals</span><span className="px-2 py-2 text-slate-500">Tasks</span></div>
-        </aside>
-        <div className="min-w-0 p-5 max-[600px]:p-4">
-          <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-[9px] font-semibold uppercase tracking-[.1em] text-slate-500">Sales workspace</p><h2 className="mt-1 text-sm font-semibold text-slate-900">Lead pipeline</h2></div><span className="rounded border border-slate-300 px-2.5 py-1.5 text-[9px] font-semibold text-slate-700">＋ Add lead</span></div>
-          <div className="mt-5 grid grid-cols-3 gap-2 max-[600px]:grid-cols-1">
-            {sampleLeads.map((lead) => <article key={lead.company} className="min-h-[140px] rounded border border-slate-200 bg-slate-50 p-3 max-[600px]:min-h-0"><span className={`inline-flex rounded px-2 py-1 text-[8px] font-semibold ${lead.color}`}>{lead.stage}</span><h3 className="mt-3 text-[10px] font-semibold text-slate-900">{lead.company}</h3><p className="mt-1 text-[9px] leading-4 text-slate-500">{lead.request}</p><div className="mt-4 border-t border-slate-200 pt-2 text-[8px] text-slate-500">View customer inquiry <span className="float-right">→</span></div></article>)}
-          </div>
-          <div className="mt-4 flex items-center gap-2 rounded border border-blue-100 bg-blue-50/60 px-3 py-2.5"><span className="grid size-5 shrink-0 place-items-center rounded-full bg-white text-[10px] text-blue-700">i</span><p className="text-[9px] leading-4 text-slate-600">AI suggestions are drafts. A team member reviews them before use.</p></div>
-        </div>
+      <div aria-live="polite" className="min-h-64 p-6 sm:p-8">
+        <p className="text-sm text-slate-500">{view.note}</p>
+        <h2 className="my-3 text-3xl font-semibold tracking-tight">{view.title}</h2>
+        <p className="text-lg leading-relaxed text-slate-700">{view.body}</p>
+        <p className="mt-6 border-l-2 border-blue-500 pl-3 text-sm text-blue-900"><strong>Next:</strong> {view.next}</p>
       </div>
-    </div>
+    </figure>
   );
 }

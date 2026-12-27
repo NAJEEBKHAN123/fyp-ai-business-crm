@@ -1,32 +1,52 @@
-import type { Metadata } from "next";
+import Image from "next/image";
+import { CrmPreview } from "../../components/crm-preview";
 import Link from "next/link";
 import { PublicSite } from "../../components/public-site";
 
-export const metadata: Metadata = { title: "About | AI Business CRM", description: "About the AI Business CRM final-year project and the customer workflow it is designed to support." };
-
-const stages = ["Customer inquiry", "Lead record", "Requirements", "Proposal", "Follow-up"];
+export const metadata = { title: "About | AI Business CRM" };
 
 export default function AboutPage() {
   return (
     <PublicSite activePath="/about">
       <main>
-        <section className="border-b border-slate-200 bg-white">
-          <div className="mx-auto grid max-w-7xl grid-cols-[1fr_.8fr] items-center gap-16 px-7 py-16 max-[800px]:grid-cols-1 max-[800px]:gap-9 max-[640px]:px-5 max-[640px]:py-11">
-            <div><p className="text-[11px] font-semibold uppercase tracking-[.1em] text-blue-700">About the project</p><h1 className="mt-5 max-w-2xl text-[clamp(38px,4.5vw,56px)] font-bold leading-[1.08] tracking-[-.04em] text-slate-950">Customer requests don’t stop at the first conversation.</h1><p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600">AI Business CRM is a final-year project for small software and IT service teams. It focuses on keeping a customer inquiry connected to requirements, proposal work, and follow-up.</p></div>
-            <aside className="rounded-lg border border-slate-200 bg-[#f7f8fa] p-5"><div className="flex items-center justify-between border-b border-slate-200 pb-3"><h2 className="text-xs font-semibold text-slate-900">Project workflow</h2><span className="text-[9px] font-semibold uppercase tracking-[.08em] text-slate-500">5 linked stages</span></div><ol className="mt-3 grid gap-2">{stages.map((stage, index) => <li key={stage} className="flex items-center gap-3 rounded bg-white px-3 py-2.5"><span className="grid size-6 place-items-center rounded-full bg-blue-50 text-[9px] font-bold text-blue-700">{index + 1}</span><span className="text-xs font-medium text-slate-700">{stage}</span></li>)}</ol></aside>
+        <section className="relative isolate overflow-hidden bg-[#081a3b] text-white">
+          <Image src="/images/architecture.jpg" alt="" fill sizes="100vw" loading="eager" className="-z-20 object-cover object-center" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-[#071936]/95 via-[#102d63]/90 to-[#164fc6]/40" />
+          <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-32">
+            <p className="mb-6 text-sm font-semibold text-blue-100">About AI Business CRM</p>
+            <h1 className="max-w-3xl text-balance text-5xl font-semibold leading-none tracking-[-.055em] sm:text-7xl">A better brief starts with a better conversation.</h1>
+            <p className="mt-6 max-w-lg text-lg leading-8 text-blue-50">We’re building a CRM for software teams that need to carry the client’s original request from the first call into the project proposal.</p>
+            <a href="#example" className="mt-8 inline-flex rounded-lg bg-white px-5 py-3 font-semibold text-blue-950 hover:bg-blue-50">Explore a client inquiry ↓</a>
           </div>
         </section>
-
-        <section className="mx-auto grid max-w-7xl grid-cols-[.7fr_1.3fr] gap-16 px-7 py-16 max-[800px]:grid-cols-1 max-[800px]:gap-6 max-[640px]:px-5 max-[640px]:py-11">
-          <div><p className="text-[11px] font-semibold uppercase tracking-[.1em] text-blue-700">Why build it</p><h2 className="mt-3 text-2xl font-bold leading-snug tracking-[-.03em] text-slate-950">Keep the details with the decision.</h2></div>
-          <div className="max-w-3xl space-y-4 text-[14px] leading-7 text-slate-600"><p>Service teams can handle a single sales opportunity across email, notes, spreadsheets, and separate task lists. That makes it harder to see what the customer requested, what the team has confirmed, and what should happen next.</p><p>The proposed system gives those records a shared place. It is scoped to the software-service inquiry-to-proposal process; it is not intended to replace large commercial CRM suites.</p></div>
+        <section id="example" className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-16 md:px-10 lg:grid-cols-2 lg:gap-16">
+          <div><h2 className="max-w-md text-4xl font-semibold tracking-tight">One inquiry, from call to follow-up.</h2>
+          <p className="mt-4 max-w-md text-lg leading-8 text-slate-600">Follow Harbor Studio’s request for a design approval portal. Select a stage to see what the team knows and what it still needs to ask.</p></div>
+          <CrmPreview />
         </section>
 
-        <section className="border-y border-slate-200 bg-[#f7f8fa]"><div className="mx-auto max-w-7xl px-7 py-14 max-[640px]:px-5">
-          <div className="grid grid-cols-[.7fr_1.3fr] gap-16 max-[800px]:grid-cols-1 max-[800px]:gap-7"><div><p className="text-[11px] font-semibold uppercase tracking-[.1em] text-blue-700">Project principles</p><h2 className="mt-3 text-2xl font-bold tracking-[-.03em]">Useful before impressive.</h2></div><div className="grid grid-cols-3 gap-5 max-[700px]:grid-cols-1">{[{ title: "Connected records", text: "Keep customer, lead, and work details traceable." }, { title: "Reviewable assistance", text: "Let staff confirm requirements and proposal content." }, { title: "Human accountability", text: "People own prices, dates, approvals, and commitments." }].map((item, index) => <article key={item.title} className="border-t-2 border-blue-700 bg-white p-4"><span className="text-[10px] font-bold text-slate-400">0{index + 1}</span><h3 className="mt-3 text-sm font-semibold text-slate-900">{item.title}</h3><p className="mt-2 text-xs leading-5 text-slate-600">{item.text}</p></article>)}</div></div>
-        </div></section>
-
-        <section className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-7 py-12 max-[640px]:px-5"><div><h2 className="text-lg font-bold text-slate-950">See how the project works.</h2><p className="mt-1 text-sm text-slate-600">Follow an inquiry through the proposed workflow.</p></div><Link href="/workflow" className="text-sm font-semibold text-blue-700 hover:text-blue-900">View workflow →</Link></section>
+        <section className="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-[.8fr_1.2fr] md:px-10 md:py-20">
+          <h2 className="max-w-sm text-4xl font-semibold tracking-tight">A request is only the beginning.</h2>
+          <div className="max-w-2xl space-y-5 text-lg leading-8 text-slate-600">
+            <p>A client describes a problem. A developer needs a scope. This final-year project focuses on the work between those moments: keeping the inquiry, the people involved, and the unanswered questions together.</p>
+            <p>Our proposal includes AI-assisted requirements and drafts. The team, not the assistant, confirms the scope, sets prices and dates, and approves the final proposal.</p>
+            <Link href="/features" className="inline-block font-semibold text-blue-700 underline underline-offset-4">See what’s available today →</Link>
+          </div>
+        </section>
+        <section className="mx-auto max-w-7xl px-5 md:px-10 lg:col-span-full border-t border-blue-100 py-14 md:py-20">
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Who we designed this for</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Small software and IT service teams often have the same person handling discovery, estimates, and customer calls. The handoff gets harder when another colleague takes over.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <article className="rounded-xl bg-blue-50 p-6 md:p-8">
+              <h3 className="text-xl font-semibold text-blue-950">For the person taking the call</h3>
+              <p className="mt-3 leading-7 text-slate-700">Keep the request in the customer’s own words. A short note about a slow approval process is more useful than an early assumption that the customer needs a whole new portal.</p>
+            </article>
+            <article className="rounded-xl bg-blue-50 p-6 md:p-8">
+              <h3 className="text-xl font-semibold text-blue-950">For the person preparing the estimate</h3>
+              <p className="mt-3 leading-7 text-slate-700">Look for decisions that still need an answer. The number of reviewers, the approval rules, and the existing tools can change the scope before anyone quotes a price.</p>
+            </article>
+          </div>
+        </section>
       </main>
     </PublicSite>
   );

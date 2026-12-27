@@ -1,27 +1,49 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { PublicSite } from "../../components/public-site";
+import { PageTitle, PublicSite } from "../../components/public-site";
 
-export const metadata: Metadata = { title: "Features | AI Business CRM", description: "Explore customer, lead, requirements, proposal, and follow-up capabilities in the AI Business CRM proposal." };
-
+export const metadata = { title: "Features | AI Business CRM" };
 const groups = [
-  { number: "01", label: "CRM", title: "Customer and lead management", text: "Create company, contact, and lead records. Keep the original inquiry attached and track its pipeline stage." },
-  { number: "02", label: "Discovery", title: "Requirements capture and review", text: "Organize customer needs, surface missing details, and let an employee confirm the requirements." },
-  { number: "03", label: "Proposal", title: "Drafts based on reviewed context", text: "Use confirmed requirements to prepare proposal content. Staff provide prices, delivery dates, and commitments." },
-  { number: "04", label: "Coordination", title: "Tasks and customer follow-up", text: "Record a next action with an owner and due date, linked to the customer and lead." },
-  { number: "05", label: "AI assistance", title: "Suggestions, never final authority", text: "The proposal includes two constrained AI assistants for requirements analysis and proposal drafting. Staff review their outputs." },
+  { title: "In the workspace", color: "bg-[#d9e6ff]", items: [
+    ["Customer records", "Connect companies with the people who speak on their behalf."],
+    ["Lead tracking", "Save the original inquiry and see where each opportunity stands."],
+  ] },
+  { title: "In the proposal", color: "bg-[#edf2fa]", items: [
+    ["Requirements review", "Organize customer needs and flag questions for staff to confirm."],
+    ["Proposal drafting", "Prepare a draft from reviewed information, with staff setting commercial terms."],
+    ["Follow-up tasks", "Give each next action an owner and due date."],
+  ] },
 ];
 
 export default function FeaturesPage() {
   return (
     <PublicSite activePath="/features">
-      <main>
-        <section className="border-b border-slate-200 bg-white"><div className="mx-auto max-w-7xl px-7 py-14 max-[640px]:px-5 max-[640px]:py-10"><p className="text-[11px] font-semibold uppercase tracking-[.1em] text-blue-700">Platform overview</p><h1 className="mt-4 max-w-3xl text-[clamp(38px,4.5vw,56px)] font-bold leading-[1.08] tracking-[-.04em] text-slate-950">Features for the work around a customer request.</h1><p className="mt-5 max-w-2xl text-[15px] leading-7 text-slate-600">The system combines CRM foundations with the requirements-to-proposal process described in the project proposal.</p></div></section>
-        <section className="mx-auto max-w-7xl px-7 py-12 max-[640px]:px-5">
-          <div className="grid grid-cols-2 gap-4 max-[700px]:grid-cols-1">{groups.map((feature) => <article key={feature.number} className="grid grid-cols-[48px_1fr] gap-4 rounded-md border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-[0_8px_25px_rgba(15,23,42,.06)]"><span className="grid size-9 place-items-center rounded bg-blue-50 text-[10px] font-bold text-blue-700">{feature.number}</span><div><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-[14px] font-bold text-slate-950">{feature.title}</h2><span className="rounded-sm bg-slate-100 px-2 py-1 text-[9px] font-semibold uppercase tracking-[.06em] text-slate-600">{feature.label}</span></div><p className="mt-2 text-[13px] leading-6 text-slate-600">{feature.text}</p></div></article>)}</div>
-          <p className="mt-5 text-[11px] leading-5 text-slate-500">This is the proposal scope. The implementation is in progress; features shown here are not all available in the current prototype.</p>
+      <main className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-20">
+        <PageTitle label="Features" title="What can I use today?">Start with customers and leads. The planned tools build on those records as the project develops.</PageTitle>
+        <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
+          {groups.map(group => (
+            <section key={group.title} className="overflow-hidden rounded-lg border border-[#d9e3f1]">
+              <h2 className={group.color + " px-6 py-4 text-xl font-semibold"}>{group.title}</h2>
+              <dl className="divide-y divide-[#d9e3f1] px-6">
+                {group.items.map(([name, detail]) => <div key={name} className="py-5"><dt className="font-bold">{name}</dt><dd className="mt-1 leading-relaxed text-[#50617d]">{detail}</dd></div>)}
+              </dl>
+            </section>
+          ))}
+        </div>
+        <Link href="/crm" className="mt-8 inline-block font-bold underline underline-offset-4">Open workspace ↗</Link>
+        <section className="lg:col-span-full border-t border-blue-100 py-14 md:py-20">
+          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">How the records fit together</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">A company, a contact, and a lead describe different parts of the same conversation. Keeping them separate helps when a returning customer asks for something new.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <article className="rounded-xl bg-blue-50 p-6 md:p-8">
+              <h3 className="text-xl font-semibold text-blue-950">One company, several people</h3>
+              <p className="mt-3 leading-7 text-slate-700">Harbor Studio is the company. Its studio manager can explain how approvals work today, while a different contact may be responsible for signing off on a proposal.</p>
+            </article>
+            <article className="rounded-xl bg-blue-50 p-6 md:p-8">
+              <h3 className="text-xl font-semibold text-blue-950">A new request is a new opportunity</h3>
+              <p className="mt-3 leading-7 text-slate-700">A design portal and an inventory tool are different pieces of work, even if the same customer requests both. Give each lead its own title and inquiry so their requirements stay distinct.</p>
+            </article>
+          </div>
         </section>
-        <section className="border-y border-slate-200 bg-slate-900 text-white"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-7 py-9 max-[640px]:px-5"><div><p className="text-[10px] font-semibold uppercase tracking-[.1em] text-blue-200">A core design rule</p><h2 className="mt-2 text-xl font-semibold">The employee reviews before customer-facing work moves forward.</h2></div><Link href="/workflow" className="rounded border border-white/30 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10">See the workflow →</Link></div></section>
       </main>
     </PublicSite>
   );
