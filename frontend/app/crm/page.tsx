@@ -8,15 +8,9 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { api, Contact, Lead, User } from "../../lib/api";
 
 const ui = {
-  shell: "flex h-dvh overflow-hidden bg-[#f5f7fa] text-[#102a43] max-[640px]:block max-[640px]:h-auto max-[640px]:overflow-visible",
-  sidebar: "w-[240px] flex flex-col shrink-0 overflow-y-auto bg-[#102a43] px-[18px] py-7 text-white max-[900px]:w-[190px] max-[640px]:w-full",
-  brand: "mb-[34px] text-xl font-bold",
-  signedIn: "-mt-[18px] mb-[26px] text-sm text-[#d9e2ec] [&>span]:mt-1 [&>span]:block [&>span]:text-xs [&>span]:capitalize [&>span]:text-[#9fb3c8]",
-  nav: "grid gap-2 pb-6 max-[640px]:grid-cols-2 text-sm font-medium [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-[11px] [&>a]:text-[#d9e2ec] [&>a:hover]:bg-[#243b53] [&>a:hover]:text-white",
-  navActive: "bg-blue-600! text-white!",
-  signOut: "mt-auto max-[640px]:mt-4 w-full rounded-lg bg-[#243b53] px-4 py-3 font-bold text-white",
-  content: "min-w-0 flex-1 overflow-y-auto p-[34px] max-[640px]:overflow-visible max-[640px]:p-5",
-  header: "mb-7 flex items-center justify-between gap-5 max-[640px]:flex-wrap",
+  shell: "flex h-dvh overflow-hidden bg-[#f5f7fa] text-[#102a43] max-sm:flex-col",
+  content: "min-w-0 flex-1 overflow-y-auto p-[34px] min-h-0 max-sm:p-5",
+  header: "mb-7 flex items-center justify-between gap-5 max-sm:flex-wrap",
   eyebrow: "text-[13px] font-bold uppercase tracking-[.08em] text-[#1d4ed8]",
   heading: "my-[6px] text-[32px] font-bold",
   muted: "text-[#627d98]",
@@ -25,10 +19,10 @@ const ui = {
   error: "text-sm text-red-700",
   pageError: "mb-4",
   newLead: "mb-[18px] grid gap-[18px] rounded-xl border border-[#b6c9e8] bg-white p-5 shadow-[0_8px_24px_rgba(16,42,67,.06)] [&_h2]:mb-[5px] [&_h2]:text-xl [&_p]:text-[#627d98] [&_label]:grid [&_label]:gap-[7px] [&_label]:text-[13px] [&_label]:font-bold [&_input]:rounded-lg [&_input]:border [&_input]:border-[#cbd5e1] [&_input]:px-3 [&_input]:py-[11px] [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:border-[#cbd5e1] [&_textarea]:px-3 [&_textarea]:py-[11px]",
-  formGrid: "grid grid-cols-2 gap-4 max-[640px]:grid-cols-1",
+  formGrid: "grid grid-cols-2 gap-4 max-sm:grid-cols-1",
   formActions: "flex justify-end gap-[10px] [&>.primary-button]:min-w-[125px]",
   cancel: "rounded-lg border border-[#d9e2ec] bg-white px-4 py-[11px] font-bold text-[#102a43]",
-  cards: "grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1",
+  cards: "grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-sm:grid-cols-1",
   card: "rounded-xl border border-[#d9e2ec] bg-white p-5",
   metric: "mt-2 text-[30px] font-bold",
   grid: "mt-[18px] grid grid-cols-[1.3fr_1fr] gap-[18px] max-[900px]:grid-cols-1",
@@ -37,10 +31,10 @@ const ui = {
   listRow: "flex justify-between gap-4 border-b border-[#d9e2ec] pb-3",
   pill: "whitespace-nowrap rounded-full bg-[#e0ecff] px-[9px] py-[5px] text-xs font-bold text-[#1e40af]",
   emptyState: "py-4",
-  compactForm: "mt-[18px] grid grid-cols-2 gap-[10px] max-[640px]:grid-cols-1 [&>input]:min-w-0 [&>input]:rounded-lg [&>input]:border [&>input]:border-[#d9e2ec] [&>input]:p-[10px] [&>select]:min-w-0 [&>select]:rounded-lg [&>select]:border [&>select]:border-[#d9e2ec] [&>select]:p-[10px] [&>button]:col-span-2 max-[640px]:[&>button]:col-span-1",
+  compactForm: "mt-[18px] grid grid-cols-2 gap-[10px] max-sm:grid-cols-1 [&>input]:min-w-0 [&>input]:rounded-lg [&>input]:border [&>input]:border-[#d9e2ec] [&>input]:p-[10px] [&>select]:min-w-0 [&>select]:rounded-lg [&>select]:border [&>select]:border-[#d9e2ec] [&>select]:p-[10px] [&>button]:col-span-2 max-sm:[&>button]:col-span-1",
   interaction: "mt-6 rounded-[10px] border border-dashed border-[#b6c9e8] p-5 text-center text-[#627d98] [&>span]:block [&>span]:text-[30px] [&>span]:text-[#1d4ed8] [&>strong]:mt-2 [&>strong]:block [&>strong]:text-[#102a43] [&>p]:mb-0 [&>p]:text-[13px] [&>p]:leading-[1.5]",
-  authShell: "grid min-h-screen place-items-center bg-[#eef3f8] p-7 max-[640px]:p-0",
-  authLayout: "grid min-h-[690px] w-full max-w-[1180px] grid-cols-[1.08fr_.92fr] overflow-hidden rounded-3xl bg-white shadow-[0_24px_70px_rgba(16,42,67,.16)] max-[900px]:max-w-[540px] max-[900px]:grid-cols-1 max-[640px]:min-h-screen max-[640px]:rounded-none",
+  authShell: "grid min-h-screen place-items-center bg-[#eef3f8] p-7 max-sm:p-0",
+  authLayout: "grid min-h-[690px] w-full max-w-[1180px] grid-cols-[1.08fr_.92fr] overflow-hidden rounded-3xl bg-white shadow-[0_24px_70px_rgba(16,42,67,.16)] max-[900px]:max-w-[540px] max-[900px]:grid-cols-1 max-sm:min-h-screen max-sm:rounded-none",
   authStory: "flex flex-col bg-[radial-gradient(circle_at_80%_12%,rgba(72,187,204,.28),transparent_32%),linear-gradient(145deg,#102a43_0%,#163f5f_55%,#0b6e7b_130%)] px-12 py-11 text-white max-[900px]:hidden",
   brandLockup: "flex items-center gap-[10px] text-lg font-extrabold tracking-[-.02em]",
   brandMark: "grid size-8 place-items-center rounded-[10px] bg-[#78e3ec] text-[#102a43] shadow-[0_0_0_5px_rgba(120,227,236,.14)]",
@@ -48,7 +42,7 @@ const ui = {
   lightEyebrow: "text-[#78e3ec]!",
   storyPoints: "my-[46px] grid gap-[18px] [&>div]:grid [&>div]:grid-cols-[38px_1fr] [&>div]:items-baseline [&>div]:gap-x-3 [&>div>span]:row-span-2 [&>div>span]:text-xs [&>div>span]:font-extrabold [&>div>span]:text-[#78e3ec] [&>div>strong]:text-sm [&>div>small]:mt-[3px] [&>div>small]:text-xs [&>div>small]:text-[#b9d7df]",
   storyFooter: "border-t border-white/20 pt-[18px] text-xs text-[#b9d7df]",
-  authPanel: "flex flex-col justify-center self-stretch px-16 py-[68px] max-[900px]:p-[42px] max-[640px]:px-6 max-[640px]:py-8",
+  authPanel: "flex flex-col justify-center self-stretch px-16 py-[68px] max-[900px]:p-[42px] max-sm:px-6 max-sm:py-8",
   mobileBrand: "mb-[38px] hidden items-center gap-[10px] text-lg font-extrabold text-[#102a43] max-[900px]:flex",
   authHeading: "mb-[30px] [&>h2]:my-2 [&>h2]:text-[34px] [&>h2]:font-bold [&>h2]:tracking-[-.04em] [&>p]:m-0",
   authForm: "grid gap-[18px] [&>label]:grid [&>label]:gap-2 [&>label]:text-[13px] [&>label]:font-bold [&>label]:text-[#102a43] [&_input]:rounded-[9px] [&_input]:border [&_input]:border-[#cbd5e1] [&_input]:px-[14px] [&_input]:py-[13px] [&_input]:font-sans [&_input:focus]:border-[#1d4ed8] [&_input:focus]:outline-none [&_input:focus]:ring-[3px] [&_input:focus]:ring-[#1d4ed8]/15",
@@ -71,7 +65,69 @@ const stageLabels: Record<string, string> = {
   lost: "Lost",
 };
 
-const sections = ["Dashboard", "Customers", "Leads", "Requirements", "Proposals", "Tasks"];
+const icons: Record<string, string> = {
+  Dashboard: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  Customers: "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a3.5 3.5 0 0 1 0 7 M18 14q4 1 4 6",
+  Leads: "M3 4h18l-7 9v6l-4 2v-8z",
+  Requirements: "M9 5H5v16h14V5h-4 M9 3h6v4H9z M8 12l2 2 5-4 M9 17h6",
+  Proposals: "M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4",
+  Tasks: "M20 12v8H4V4h11 M9 10l4 4 8-9",
+};
+const sections = Object.keys(icons);
+
+function Icon({path}: {path: string}) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={path}/></svg>;
+}
+
+function Sidebar({user, section, signOut}: {user: User; section: string; signOut: () => void}) {
+  const [open, setOpen] = useState(false);
+  const initials = user.full_name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+  return (
+    <aside className="flex w-60 shrink-0 flex-col overflow-y-auto bg-[#0b1d38] px-4 text-white max-[900px]:w-52 max-sm:max-h-[85dvh] max-sm:w-full"
+      onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}>
+      <div className="flex items-center justify-between border-b border-white/10 py-6 max-sm:py-3">
+        <a href="#dashboard" onClick={() => setOpen(false)} className="flex items-center gap-2.5 font-bold tracking-tight">
+          <span className="grid size-9 place-items-center rounded-xl bg-blue-600 shadow-lg">
+            <Icon path="M4 19V9h4v10z M11 19V4h4v15z M18 19v-7h3v7z"/>
+          </span>
+          AI Business CRM
+        </a>
+        <button className="hidden rounded-lg bg-white/10 p-2 max-sm:block" aria-label="Toggle navigation"
+          aria-controls="crm-menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <Icon path={open ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"}/>
+        </button>
+      </div>
+      <div id="crm-menu" className={"flex flex-1 flex-col " + (open ? "" : "max-sm:hidden")}>
+        <nav aria-label="CRM navigation" className="space-y-6 py-6">
+          {[{title: "Workspace", names: sections.slice(0, 3)}, {title: "Project workflow", names: sections.slice(3)}].map(({title, names}) => (
+            <div key={title} className="space-y-1">
+              <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">{title}</p>
+              {names.map(name => (
+                <a key={name} href={"#" + name.toLowerCase()} onClick={() => setOpen(false)}
+                  aria-current={section === name ? "page" : undefined}
+                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-300 aria-[current=page]:bg-blue-600 aria-[current=page]:text-white">
+                  <Icon path={icons[name]}/>{name}
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="mt-auto border-t border-white/10 py-5">
+          <div className="flex items-center gap-3 px-2">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-blue-100 text-sm font-bold text-blue-900">{initials}</span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold" title={user.full_name}>{user.full_name}</p>
+              <p className="text-xs capitalize text-slate-300">{user.role}</p>
+            </div>
+          </div>
+          <button onClick={signOut} className="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/15 py-2.5 text-sm text-slate-200 hover:bg-white/10">
+            <Icon path="M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5"/>Sign out
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}
 
 function Overview({ leads, contacts }: { leads: Lead[]; contacts: Contact[] }) {
   const [stage, setStage] = useState("");
@@ -278,20 +334,7 @@ export default function DashboardPage() {
 
   return (
     <main className={ui.shell}>
-      <aside className={ui.sidebar}>
-        <div className={ui.brand}>AI Business CRM</div>
-        <div className={ui.signedIn}>{user.full_name}<span>{user.role}</span></div>
-        <nav className={ui.nav} aria-label="Primary navigation">
-          {sections.map(name => (
-            <a key={name} href={"#" + name.toLowerCase()}
-              className={section === name ? ui.navActive : undefined}
-              aria-current={section === name ? "page" : undefined}>
-              {name}
-            </a>
-          ))}
-        </nav>
-        <button className={ui.signOut} onClick={signOut}>Sign out</button>
-      </aside>
+      <Sidebar user={user} section={section} signOut={signOut} />
       <section className={ui.content}>
         {section === "Customers" ? <h1 className="mb-3 text-3xl font-bold tracking-tight">Customers</h1> : <header className={ui.header}><div><div className={ui.eyebrow}>Business operations</div><h1 className={ui.heading}>{dashboard ? "Welcome, " + user.full_name.split(" ")[0] : section}</h1><div className={ui.muted}>{dashboard ? "Select a stage to filter your open leads." : section === "Leads" ? openLeads.length + " open · " + (leads.length - openLeads.length) + " closed" : section === "Requirements" ? "Review the original request and separate questions from confirmed scope." : "AI Business CRM"}</div></div><div className={ui.headerActions}><button className={ui.newButton} onClick={() => setShowLeadForm(!showLeadForm)}>{showLeadForm ? "Close form" : "＋ New lead"}</button></div></header>}
         {error && <p className={`${ui.error} ${ui.pageError}`}>{error}</p>}
