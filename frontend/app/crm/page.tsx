@@ -1,17 +1,21 @@
 "use client";
 
+import Requirements from "../../components/requirements";
+import CustomerDirectory from "../../components/customer-directory";
+import LeadPipeline from "../../components/lead-pipeline";
+import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { api, Contact, Lead, User } from "../../lib/api";
 
 const ui = {
-  shell: "flex min-h-screen bg-[#f5f7fa] text-[#102a43] max-[640px]:block",
-  sidebar: "w-[240px] bg-[#102a43] px-[18px] py-7 text-white max-[900px]:w-[190px] max-[640px]:w-full",
+  shell: "flex h-dvh overflow-hidden bg-[#f5f7fa] text-[#102a43] max-[640px]:block max-[640px]:h-auto max-[640px]:overflow-visible",
+  sidebar: "w-[240px] flex flex-col shrink-0 overflow-y-auto bg-[#102a43] px-[18px] py-7 text-white max-[900px]:w-[190px] max-[640px]:w-full",
   brand: "mb-[34px] text-xl font-bold",
   signedIn: "-mt-[18px] mb-[26px] text-sm text-[#d9e2ec] [&>span]:mt-1 [&>span]:block [&>span]:text-xs [&>span]:capitalize [&>span]:text-[#9fb3c8]",
-  nav: "grid gap-2 [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-[11px] [&>a]:text-[#d9e2ec] [&>a:hover]:bg-[#243b53] [&>a:hover]:text-white",
-  navActive: "bg-[#243b53]! text-white!",
-  signOut: "mt-8 w-full rounded-lg bg-[#243b53] px-4 py-3 font-bold text-white",
-  content: "max-w-[1400px] flex-1 p-[34px] max-[640px]:p-5",
+  nav: "grid gap-2 pb-6 max-[640px]:grid-cols-2 text-sm font-medium [&>a]:rounded-lg [&>a]:px-3 [&>a]:py-[11px] [&>a]:text-[#d9e2ec] [&>a:hover]:bg-[#243b53] [&>a:hover]:text-white",
+  navActive: "bg-blue-600! text-white!",
+  signOut: "mt-auto max-[640px]:mt-4 w-full rounded-lg bg-[#243b53] px-4 py-3 font-bold text-white",
+  content: "min-w-0 flex-1 overflow-y-auto p-[34px] max-[640px]:overflow-visible max-[640px]:p-5",
   header: "mb-7 flex items-center justify-between gap-5 max-[640px]:flex-wrap",
   eyebrow: "text-[13px] font-bold uppercase tracking-[.08em] text-[#1d4ed8]",
   heading: "my-[6px] text-[32px] font-bold",
@@ -67,7 +71,103 @@ const stageLabels: Record<string, string> = {
   lost: "Lost",
 };
 
+const sections = ["Dashboard", "Customers", "Leads", "Requirements", "Proposals", "Tasks"];
+
+function Overview({ leads, contacts }: { leads: Lead[]; contacts: Contact[] }) {
+  const [stage, setStage] = useState("");
+  const [query, setQuery] = useState("");
+  const stages = [
+    ["new_inquiry", "#2563eb", "bg-blue-50 text-blue-700"],
+    ["requirements_gathering", "#8454e9", "bg-violet-50 text-violet-700"],
+    ["estimate_in_progress", "#ea941b", "bg-amber-50 text-amber-800"],
+    ["proposal_sent", "#099d91", "bg-teal-50 text-teal-800"],
+  ];
+  const counts = stages.map(([key]) => leads.filter(lead => lead.stage === key).length);
+  const total = leads.length;
+  let offset = 0;
+  const segments = stages.map(([, color], index) => {
+    const start = offset;
+    offset += total ? counts[index] * 100 / total : 0;
+    return color + " " + start + "% " + offset + "%";
+  });
+  const results = leads.filter(lead => (!stage || lead.stage === stage) &&
+    (lead.title + " " + lead.original_inquiry).toLowerCase().includes(query.trim().toLowerCase()));
+  const panel = "rounded-2xl border border-slate-200 bg-white shadow-sm";
+  return (
+    <div className="grid gap-5 text-slate-900">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {stages.map(([key, color, tone], i) => (
+          <button key={key} aria-pressed={stage === key} onClick={() => setStage(stage === key ? "" : key)}
+            className={panel + " cursor-pointer p-4 text-left transition hover:border-blue-400 aria-pressed:ring-2 aria-pressed:ring-blue-600"}>
+            <span className="block text-sm font-medium text-slate-600">{stageLabels[key]}</span>
+            <span className="mt-3 flex items-center justify-between text-3xl font-semibold">{counts[i]}
+              <span className={"rounded-lg px-2 py-1 text-xs " + tone}>{total ? Math.round(counts[i]*100/total) : 0}%</span>
+            </span>
+            <span className="mt-4 block h-1 rounded-full bg-slate-100"><span className="block h-full rounded-full" style={{background: color, width: (total ? counts[i]*100/total : 0) + "%"}} /></span>
+          </button>
+        ))}
+      </div>
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_310px]">
+        <section className={panel + " min-w-0 overflow-hidden"}>
+          <div className="flex flex-wrap items-center justify-between gap-3 p-5">
+            <h2 className="text-lg font-semibold">Active leads <span className="text-sm text-slate-500">({results.length})</span></h2>
+            <Link href="#leads" className="text-sm font-semibold text-blue-700">All leads →</Link>
+          </div>
+          <div className="flex flex-wrap gap-2 px-5 pb-4 text-sm">
+            <input type="search" aria-label="Search active leads" placeholder="Search leads or inquiries" value={query} onChange={e => setQuery(e.target.value)} className="min-w-0 flex-1 basis-44 rounded-lg border border-slate-200 px-3 py-2" />
+            <select aria-label="Filter by stage" className="max-w-full rounded-lg border border-slate-200 px-2 py-2" value={stage} onChange={e => setStage(e.target.value)}>
+              <option value="">All stages</option>
+              {stages.map(([key]) => <option key={key} value={key}>{stageLabels[key]}</option>)}
+            </select>
+          </div>
+          {results.map(lead => (
+            <Link key={lead.id} href={"/crm/leads/" + lead.id} className="flex flex-wrap items-center gap-3 border-t border-slate-100 px-5 py-5 hover:bg-blue-50/60">
+              <span className="min-w-0 flex-1 basis-48">
+                <span className="block truncate font-semibold">{lead.title}</span>
+                <span className="mt-1 block truncate text-sm text-slate-500">#{lead.id} · {lead.original_inquiry}</span>
+              </span>
+              <span className={"rounded-full px-3 py-1 text-xs font-medium " + (stages.find(([key]) => key === lead.stage)?.[2] ?? "bg-slate-100")}>{stageLabels[lead.stage] ?? lead.stage}</span>
+              <span aria-hidden className="text-xl text-slate-400">›</span>
+            </Link>
+          ))}
+          {!results.length && <p className="p-6 text-sm text-slate-500">{total ? "No matches. Try another search or stage." : "Use New lead to add your first open inquiry."}</p>}
+        </section>
+        <div className="grid min-w-0 gap-5 md:grid-cols-2 xl:grid-cols-1">
+          <section className={panel + " p-5"}>
+            <h2 className="font-semibold">Open pipeline</h2>
+            <div className="mx-auto my-5 grid size-36 place-items-center rounded-full" style={{background: total ? "conic-gradient(" + segments.join(",") + ")" : "#e2e8f0"}}>
+              <button onClick={() => setStage("")} aria-label="Show all open stages" className="size-28 cursor-pointer rounded-full bg-white text-3xl font-semibold">{total}<span className="block text-xs font-normal text-slate-500">Open leads</span></button>
+            </div>
+            {stages.map(([key,color], i) => <button key={key} onClick={() => setStage(stage === key ? "" : key)} aria-pressed={stage === key} className="flex w-full cursor-pointer items-center gap-2 py-1.5 text-sm text-slate-600 hover:text-blue-700 aria-pressed:font-bold">
+              <span className="size-2 rounded-full" style={{background:color}} />{stageLabels[key]}<span className="ml-auto font-semibold">{counts[i]}</span>
+            </button>)}
+          </section>
+          <section className={panel + " min-w-0 p-5"}>
+            <div className="mb-3 flex justify-between"><h2 className="font-semibold">Contacts ({contacts.length})</h2><a href="#customers" className="text-sm text-blue-700">Manage →</a></div>
+            {contacts.slice(0,3).map(c => <div key={c.id} className="flex items-center gap-3 py-2">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700">{c.full_name.split(" ").map(n => n[0]).slice(0,2).join("")}</span>
+              <div className="min-w-0"><p className="truncate text-sm font-medium">{c.full_name}</p><p className="truncate text-xs text-slate-500" title={c.email ?? undefined}>{c.email || "No email added"}</p></div>
+            </div>)}
+            {!contacts.length && <p className="text-sm text-slate-500">Add a contact in Customers.</p>}
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
+  const [section, setSection] = useState("Dashboard");
+  const dashboard = section === "Dashboard";
+  useEffect(() => {
+    function syncSection() {
+      const hash = window.location.hash.slice(1).toLowerCase();
+      setSection(sections.find(name => name.toLowerCase() === hash) ?? "Dashboard");
+    }
+    syncSection();
+    window.addEventListener("hashchange", syncSection);
+    return () => window.removeEventListener("hashchange", syncSection);
+  }, []);
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -83,9 +183,6 @@ export default function DashboardPage() {
   const [leadTitle, setLeadTitle] = useState("");
   const [inquiry, setInquiry] = useState("");
   const [contacts, setContacts] = useState<Contact[]>([]);
-  const [contactName, setContactName] = useState("");
-  const [contactEmail, setContactEmail] = useState("");
-  const [contactCompanyId, setContactCompanyId] = useState<number | null>(null);
 
   useEffect(() => {
     const storedToken = window.localStorage.getItem("crm_token");
@@ -117,23 +214,6 @@ export default function DashboardPage() {
       setShowLeadForm(false);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Unable to create lead");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function createContact(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!token || !contactCompanyId) return;
-    setError("");
-    setLoading(true);
-    try {
-      await api.createContact(token, { full_name: contactName, email: contactEmail || undefined, company_id: contactCompanyId });
-      setContacts(await api.contacts(token));
-      setContactName("");
-      setContactEmail("");
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Unable to create contact");
     } finally {
       setLoading(false);
     }
@@ -202,25 +282,38 @@ export default function DashboardPage() {
         <div className={ui.brand}>AI Business CRM</div>
         <div className={ui.signedIn}>{user.full_name}<span>{user.role}</span></div>
         <nav className={ui.nav} aria-label="Primary navigation">
-          <a className={ui.navActive} href="#dashboard">Dashboard</a><a href="#customers">Customers</a><a href="#leads">Leads</a><a href="#requirements">Requirements</a><a href="#proposals">Proposals</a><a href="#tasks">Tasks</a>
+          {sections.map(name => (
+            <a key={name} href={"#" + name.toLowerCase()}
+              className={section === name ? ui.navActive : undefined}
+              aria-current={section === name ? "page" : undefined}>
+              {name}
+            </a>
+          ))}
         </nav>
         <button className={ui.signOut} onClick={signOut}>Sign out</button>
       </aside>
       <section className={ui.content}>
-        <header className={ui.header}><div><div className={ui.eyebrow}>Business operations</div><h1 className={ui.heading}>Good morning, {user.full_name.split(" ")[0]}</h1><div className={ui.muted}>Live data from the FastAPI CRM backend.</div></div><div className={ui.headerActions}><button className={ui.newButton} onClick={() => setShowLeadForm(!showLeadForm)}>＋ New lead</button><span className={ui.pill}>{user.role}</span></div></header>
+        {section === "Customers" ? <h1 className="mb-3 text-3xl font-bold tracking-tight">Customers</h1> : <header className={ui.header}><div><div className={ui.eyebrow}>Business operations</div><h1 className={ui.heading}>{dashboard ? "Welcome, " + user.full_name.split(" ")[0] : section}</h1><div className={ui.muted}>{dashboard ? "Select a stage to filter your open leads." : section === "Leads" ? openLeads.length + " open · " + (leads.length - openLeads.length) + " closed" : section === "Requirements" ? "Review the original request and separate questions from confirmed scope." : "AI Business CRM"}</div></div><div className={ui.headerActions}><button className={ui.newButton} onClick={() => setShowLeadForm(!showLeadForm)}>{showLeadForm ? "Close form" : "＋ New lead"}</button></div></header>}
         {error && <p className={`${ui.error} ${ui.pageError}`}>{error}</p>}
-        {showLeadForm && <form className={`${ui.newLead} ${ui.card}`} onSubmit={createLead}><div><h2>Create a new lead</h2><p>Start with the customer inquiry. Requirements analysis comes next.</p></div><div className={ui.formGrid}><label>Customer company<input placeholder="e.g. North Star Retail" value={companyName} onChange={(event) => setCompanyName(event.target.value)} required minLength={2} /></label><label>Lead title<input placeholder="e.g. Online store project" value={leadTitle} onChange={(event) => setLeadTitle(event.target.value)} required minLength={2} /></label></div><label>Original customer inquiry<textarea placeholder="What did the customer ask for?" value={inquiry} onChange={(event) => setInquiry(event.target.value)} required minLength={5} rows={4} /></label><div className={ui.formActions}><button type="button" className={ui.cancel} onClick={() => setShowLeadForm(false)}>Cancel</button><button className={ui.primaryButton} disabled={loading}>{loading ? "Saving…" : "Create lead"}</button></div></form>}
-        <section className={ui.cards} aria-label="CRM metrics">
-          <div className={ui.card}><div className={ui.muted}>Open leads</div><div className={ui.metric}>{openLeads.length}</div></div><div className={ui.card}><div className={ui.muted}>Requirements to review</div><div className={ui.metric}>—</div></div><div className={ui.card}><div className={ui.muted}>Proposals in progress</div><div className={ui.metric}>—</div></div><div className={ui.card}><div className={ui.muted}>Overdue tasks</div><div className={ui.metric}>—</div></div>
-        </section>
-        <section className={ui.grid}>
-          <div className={ui.card}><h2>Active leads</h2><div className={ui.muted}>Loaded from the authenticated API.</div><div className={ui.list}>{openLeads.length === 0 && <div className={`${ui.muted} ${ui.emptyState}`}>No leads yet. The next milestone will add lead creation forms.</div>}{openLeads.map((lead) => <div className={ui.listRow} key={lead.id}><div><strong>{lead.title}</strong><div className={ui.muted}>{lead.original_inquiry}</div></div><span className={ui.pill}>{stageLabels[lead.stage] ?? lead.stage}</span></div>)}</div></div>
-          <div className={ui.card}><h2>Human review queue</h2><div className={ui.muted}>AI output remains unverified until an authorized employee confirms it.</div><div className={ui.list}><div className={ui.listRow}><strong>Requirements workspace</strong><span className={ui.pill}>Next</span></div><div className={ui.listRow}><strong>Proposal drafts</strong><span className={ui.pill}>Planned</span></div><div className={ui.listRow}><strong>Follow-up tasks</strong><span className={ui.pill}>Planned</span></div></div></div>
-        </section>
-        <section className={`${ui.grid} ${ui.contactSection}`} id="contacts">
-          <div className={ui.card}><h2>Customer contacts</h2><div className={ui.muted}>Store the people connected to your customer companies.</div><form className={ui.compactForm} onSubmit={createContact}><input placeholder="Contact name" value={contactName} onChange={(event) => setContactName(event.target.value)} required minLength={2} /><input type="email" placeholder="Email (optional)" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} /><select value={contactCompanyId ?? ""} onChange={(event) => setContactCompanyId(event.target.value ? Number(event.target.value) : null)} required><option value="">Select company</option>{leads.map((lead) => <option key={lead.company_id} value={lead.company_id}>{lead.title} company</option>)}</select><button className={ui.primaryButton} disabled={loading || !contactCompanyId}>{loading ? "Saving…" : "Add contact"}</button></form><div className={ui.list}>{contacts.slice(0, 4).map((contact) => <div className={ui.listRow} key={contact.id}><div><strong>{contact.full_name}</strong><div className={ui.muted}>{contact.email || "No email added"}</div></div><span className={ui.pill}>Contact</span></div>)}{contacts.length === 0 && <div className={`${ui.muted} ${ui.emptyState}`}>No contacts yet.</div>}</div></div>
-          <div className={ui.card}><h2>Interaction notes</h2><div className={ui.muted}>Calls and meetings will stay linked to the customer and lead.</div><div className={ui.interaction}><span>◎</span><strong>Ready for communication history</strong><p>Next, we will add the interaction form for calls, meetings, and follow-up notes.</p></div></div>
-        </section>
+        {section !== "Customers" && showLeadForm && <form className={`${ui.newLead} ${ui.card}`} onSubmit={createLead}><div><h2>Create a new lead</h2><p>Start with the customer inquiry. Requirements analysis comes next.</p></div><div className={ui.formGrid}><label>Customer company<input placeholder="e.g. North Star Retail" value={companyName} onChange={(event) => setCompanyName(event.target.value)} required minLength={2} /></label><label>Lead title<input placeholder="e.g. Online store project" value={leadTitle} onChange={(event) => setLeadTitle(event.target.value)} required minLength={2} /></label></div><label>Original customer inquiry<textarea placeholder="What did the customer ask for?" value={inquiry} onChange={(event) => setInquiry(event.target.value)} required minLength={5} rows={4} /></label><div className={ui.formActions}><button type="button" className={ui.cancel} onClick={() => setShowLeadForm(false)}>Cancel</button><button className={ui.primaryButton} disabled={loading}>{loading ? "Saving…" : "Create lead"}</button></div></form>}
+        {dashboard && <Overview leads={openLeads} contacts={contacts} />}
+        {section === "Leads" && token && (
+          <LeadPipeline token={token} leads={leads} labels={stageLabels}
+            onUpdate={saved => setLeads(previous => previous.map(item => item.id === saved.id ? saved : item))}
+          />
+        )}
+        {section === "Requirements" && <Requirements leads={leads} labels={stageLabels}/>}
+        {(section === "Proposals" || section === "Tasks") && (
+          <section className={ui.card}>
+            <h2>{section} · Planned</h2>
+            <p>{section === "Proposals" ? "Proposal drafting and approval are not available yet." : "Task assignment and reminders are not available yet."}</p>
+            <a href="#leads" className="text-blue-700 underline">View leads</a>
+          </section>
+        )}
+        {section === "Customers" && token && (
+          <CustomerDirectory token={token} contacts={contacts} leads={leads}
+            onAdd={contact => setContacts(previous => [contact, ...previous])} />
+        )}
       </section>
     </main>
   );

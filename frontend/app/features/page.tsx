@@ -1,48 +1,60 @@
 import Link from "next/link";
-import { PageTitle, PublicSite } from "../../components/public-site";
+import { PublicSite } from "../../components/public-site";
 
 export const metadata = { title: "Features | AI Business CRM" };
-const groups = [
-  { title: "In the workspace", color: "bg-[#d9e6ff]", items: [
-    ["Customer records", "Connect companies with the people who speak on their behalf."],
-    ["Lead tracking", "Save the original inquiry and see where each opportunity stands."],
-  ] },
-  { title: "In the proposal", color: "bg-[#edf2fa]", items: [
-    ["Requirements review", "Organize customer needs and flag questions for staff to confirm."],
-    ["Proposal drafting", "Prepare a draft from reviewed information, with staff setting commercial terms."],
-    ["Follow-up tasks", "Give each next action an owner and due date."],
-  ] },
+
+const planned = [
+  ["AI Requirements Analyzer", "Identify features the client explicitly requested and flag missing details for staff to clarify."],
+  ["AI Proposal Assistant", "Prepare a first draft from reviewed requirements. Staff set the price, delivery dates, and final wording."],
+  ["Management reports", "Summarize leads, proposals, and outstanding tasks for the business owner."],
+  ["Follow-up tasks", "Give each follow-up an owner, due date, priority, and progress status."],
 ];
 
 export default function FeaturesPage() {
   return (
     <PublicSite activePath="/features">
-      <main className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-20">
-        <PageTitle label="Features" title="What can I use today?">Start with customers and leads. The planned tools build on those records as the project develops.</PageTitle>
-        <div className="mt-10 grid items-start gap-6 md:grid-cols-2">
-          {groups.map(group => (
-            <section key={group.title} className="overflow-hidden rounded-lg border border-[#d9e3f1]">
-              <h2 className={group.color + " px-6 py-4 text-xl font-semibold"}>{group.title}</h2>
-              <dl className="divide-y divide-[#d9e3f1] px-6">
-                {group.items.map(([name, detail]) => <div key={name} className="py-5"><dt className="font-bold">{name}</dt><dd className="mt-1 leading-relaxed text-[#50617d]">{detail}</dd></div>)}
-              </dl>
-            </section>
-          ))}
-        </div>
-        <Link href="/crm" className="mt-8 inline-block font-bold underline underline-offset-4">Open workspace ↗</Link>
-        <section className="lg:col-span-full border-t border-blue-100 py-14 md:py-20">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">How the records fit together</h2>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">A company, a contact, and a lead describe different parts of the same conversation. Keeping them separate helps when a returning customer asks for something new.</p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <article className="rounded-xl bg-blue-50 p-6 md:p-8">
-              <h3 className="text-xl font-semibold text-blue-950">One company, several people</h3>
-              <p className="mt-3 leading-7 text-slate-700">Harbor Studio is the company. Its studio manager can explain how approvals work today, while a different contact may be responsible for signing off on a proposal.</p>
-            </article>
-            <article className="rounded-xl bg-blue-50 p-6 md:p-8">
-              <h3 className="text-xl font-semibold text-blue-950">A new request is a new opportunity</h3>
-              <p className="mt-3 leading-7 text-slate-700">A design portal and an inventory tool are different pieces of work, even if the same customer requests both. Give each lead its own title and inquiry so their requirements stay distinct.</p>
-            </article>
+      <main className="bg-[#faf9f5] text-[#142e49]">
+        <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-2 md:py-24">
+          <div>
+            <p className="mb-5 text-sm font-semibold text-blue-800">Workspace features</p>
+            <h1 className="font-serif text-5xl leading-none tracking-tight lg:text-7xl">One client.<br /><em className="text-blue-800">Many conversations.</em></h1>
+            <p className="my-6 max-w-md text-lg leading-7 text-slate-700">Keep track of who called, what they asked for, and where each project stands. A returning client doesn’t have to start from scratch.</p>
+            <Link href="/crm" className="inline-flex rounded-md bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">Open workspace →</Link>
           </div>
+          <figure className="overflow-hidden rounded-xl border border-blue-200 bg-white shadow-sm">
+            <figcaption className="bg-[#142e49] px-6 py-5 text-sm text-blue-100">Client file · Fictional example</figcaption>
+            <div className="p-6 sm:p-8">
+              <h2 className="font-serif text-3xl">Harbor Studio</h2>
+              <p className="mt-1 text-slate-600">Mira · Client producer</p>
+              <dl className="mt-7 divide-y divide-blue-100 border-y border-blue-100">
+                {[["Design approval portal", "Requirements gathering"], ["Inventory tool", "New inquiry"]].map(([project, stage]) => (
+                  <div key={project} className="flex flex-wrap items-center justify-between gap-2 py-4">
+                    <dt className="font-semibold">{project}</dt>
+                    <dd className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">{stage}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </figure>
+        </section>
+        <section className="border-y border-blue-100 bg-white">
+          <div className="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-3 md:py-16">
+            <h2 className="font-serif text-4xl">Available today</h2>
+            <div><h3 className="text-xl font-semibold">Customer records</h3><p className="mt-3 leading-7 text-slate-600">Record the customer company when creating a lead. The backend also supports company contacts and staff-entered interaction notes.</p></div>
+            <div><h3 className="text-xl font-semibold">Lead tracking</h3><p className="mt-3 leading-7 text-slate-600">Save each inquiry in the client’s words and update its stage. Two projects for the same client can move at different speeds.</p></div>
+          </div>
+        </section>
+        <section className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-[2fr_3fr] md:gap-16">
+          <div>
+            <p className="text-sm font-semibold text-blue-800">Planned · Not yet available</p>
+            <h2 className="my-4 font-serif text-4xl">From inquiry to proposal.</h2>
+            <Link href="/workflow" className="font-semibold text-blue-800 underline decoration-blue-300 underline-offset-4">Explore the proposed workflow →</Link>
+          </div>
+          <dl className="divide-y divide-slate-300 border-y border-slate-300">
+            {planned.map(([name, detail]) => (
+              <div key={name} className="py-5"><dt className="text-lg font-semibold">{name}</dt><dd className="mt-1 leading-7 text-slate-600">{detail}</dd></div>
+            ))}
+          </dl>
         </section>
       </main>
     </PublicSite>

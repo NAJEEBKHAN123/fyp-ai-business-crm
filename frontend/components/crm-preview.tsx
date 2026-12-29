@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const views = [
-  { tab: "Inquiry", title: "Design approval portal", note: "Mira · Studio manager", body: "“Can our clients approve designs without another email thread?”", next: "Ask who signs off on a design." },
+  { tab: "Inquiry", title: "Design approval portal", note: "Mira · Client producer", body: "“Can our clients approve designs without another email thread?”", next: "Ask who signs off on a design." },
   { tab: "Discovery", title: "Approval rules", note: "Discovery call · Example notes", body: "One reviewer signs off per design. The studio still needs to decide whether an approval can be withdrawn.", next: "Confirm the revision policy with Mira." },
   { tab: "Follow-up", title: "Confirm the project scope", note: "Account owner · Next conversation", body: "Send the studio a summary of the approval rules and ask Mira to check it before the team estimates the work.", next: "Prepare an estimate after scope confirmation." },
 ];

@@ -66,15 +66,15 @@ export function StageTabs({ headline, mono }: { headline: string; mono: string }
             <div className="grid items-start gap-6 lg:grid-cols-[.8fr_1.2fr]">
               <div className="flex flex-col gap-4 rounded-lg border border-[#d5dfed] bg-[#f7f9fc] p-5">
                 <RecordField label="COMPANY" value="Harbor Studio" mono={mono} />
-                <RecordField label="CONTACT" value="Mira (Client Producer)" mono={mono} />
-                <RecordField label="LEAD" value="Design Approval Portal" mono={mono} />
+                <RecordField label="CONTACT" value="Mira, producer" mono={mono} />
+                <RecordField label="LEAD" value="Design approval portal" mono={mono} />
               </div>
               <div className="flex flex-col items-start gap-4">
                 <span className="rounded-full bg-[#eff4ff] px-3 py-1 text-xs font-semibold text-[#002682]">Original client question</span>
                 <blockquote className="w-full rounded-lg border border-[#d5dfed] bg-[#f7f9fc] p-5 md:p-6">
                   <p className={`${headline} text-balance text-xl font-semibold leading-snug text-[#0b1f3a] md:text-2xl`}>“Can our clients approve designs without another email thread?”</p>
                 </blockquote>
-                <p className="leading-7 text-[#364764]">At intake, the team saves Mira&apos;s exact words on the Design Approval Portal lead. Nothing is guessed or rewritten into requirements yet—everyone can see what the client actually asked.</p>
+                <p className="leading-7 text-[#364764]">The team saves Mira’s question as the original inquiry. The lead title describes a possible solution; Mira has not agreed to a scope or price.</p>
               </div>
             </div>
           </div>
@@ -84,13 +84,13 @@ export function StageTabs({ headline, mono }: { headline: string; mono: string }
           <div id="panel-discovery" role="tabpanel" aria-labelledby="tab-discovery" tabIndex={0} className="grid gap-4 p-5 outline-none md:grid-cols-2 md:p-8">
             <article className="rounded-lg border border-[#d5dfed] bg-[#f7f9fc] p-5 md:p-6">
               <div className="flex items-center justify-between gap-3">
-                <h3 className={`${headline} text-lg font-semibold text-[#0b1f3a]`}>Confirmed so far</h3>
+                <h3 className={`${headline} text-lg font-semibold text-[#0b1f3a]`}>What Mira needs</h3>
                 <span className="rounded-full bg-[#dcfce7] px-3 py-1 text-xs font-semibold text-[#14532d]">Confirmed</span>
               </div>
               <ul className="mt-5 flex flex-col gap-3 text-sm leading-6 text-[#364764]">
-                <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#15803d]">✓</span><span>Reviewers view design rounds via a link instead of email attachments.</span></li>
-                <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#15803d]">✓</span><span>Each approval records who signed off and when.</span></li>
-                <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#15803d]">✓</span><span>Works on both desktop browsers and mobile phones.</span></li>
+                <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#15803d]">✓</span><span>Reviewers need a link to each design instead of an email attachment.</span></li>
+                <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#15803d]">✓</span><span>Mira needs to know who approved each design and when.</span></li>
+                <li className="flex gap-2"><span aria-hidden="true" className="font-bold text-[#15803d]">✓</span><span>Clients need to review designs on a phone or computer.</span></li>
               </ul>
             </article>
             <article className="rounded-lg border border-[#d5dfed] bg-[#f7f9fc] p-5 md:p-6">
@@ -110,12 +110,12 @@ export function StageTabs({ headline, mono }: { headline: string; mono: string }
           <div id="panel-follow-up" role="tabpanel" aria-labelledby="tab-follow-up" tabIndex={0} className="grid items-center gap-6 p-5 outline-none lg:grid-cols-[1.5fr_.8fr] md:p-8">
             <div className="flex flex-col items-start gap-4">
               <span className="rounded-full bg-[#eff4ff] px-3 py-1 text-xs font-semibold text-[#002682]">Human review &amp; ownership</span>
-              <h3 className={`${headline} text-balance text-2xl font-bold leading-tight text-[#0b1f3a]`}>Who confirms the scope before any proposal goes out</h3>
-              <p className="leading-7 text-[#364764]">Once Mira answers the open approval-rule question, the estimator and project lead on your software team confirm the final scope, set prices and dates, and approve the proposal before sending it to Harbor Studio.</p>
+              <h3 className={`${headline} text-balance text-2xl font-bold leading-tight text-[#0b1f3a]`}>Confirm the approval rules with Mira</h3>
+              <p className="leading-7 text-[#364764]">The project lead asks who can sign off and how reviewers should access the designs. Once Mira confirms those details, the estimator can price the agreed work.</p>
             </div>
             <div className="flex flex-col gap-4 rounded-lg border border-[#d5dfed] bg-[#f7f9fc] p-5">
-              <RecordField label="SCOPE OWNER" value="Lead Estimator & Project Manager" mono={mono} />
-              <RecordField label="NEXT STEP" value="Confirm single vs. multi-reviewer sign-off with Mira, then lock estimate." mono={mono} />
+              <RecordField label="SCOPE OWNER" value="Project lead" mono={mono} />
+              <RecordField label="NEXT STEP" value="Ask Mira about sign-off and access, then send her the scope to review." mono={mono} />
               <Link href="/workflow" className="mt-1 w-fit text-sm font-semibold text-[#0037b0] hover:underline">Explore full workflow →</Link>
             </div>
           </div>

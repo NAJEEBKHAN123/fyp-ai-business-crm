@@ -18,7 +18,14 @@ async function request<T>(path: string, init: RequestInit = {}, token?: string):
   return response.json() as Promise<T>;
 }
 
+export type InteractionInput = { company_id: number; contact_id: number; lead_id?: number | null; interaction_type: string; notes: string };
+export type Interaction = InteractionInput & { id: number; occurred_at: string };
+
 export const api = {
+  updateStage: (token: string, id: number, stage: string) =>
+    request<Lead>("/leads/" + id + "/stage", { method: "PATCH", body: JSON.stringify({ stage }) }, token),
+  history: (token: string, id: number) => request<Interaction[]>("/interactions?contact_id=" + id, {}, token),
+  logInteraction: (token: string, payload: InteractionInput) => request<Interaction>("/interactions", { method: "POST", body: JSON.stringify(payload) }, token),
   login: (email: string, password: string) => request<AuthResponse>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   register: (fullName: string, email: string, password: string) => request<User>("/auth/register", { method: "POST", body: JSON.stringify({ full_name: fullName, email, password }) }),
   me: (token: string) => request<User>("/auth/me", {}, token),
