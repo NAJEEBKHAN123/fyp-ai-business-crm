@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI Business CRM",
-  description: "Human-supervised CRM for software and IT service companies",
+  title: "Northline Studio",
+  description: "Website development, mobile apps and custom business software.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

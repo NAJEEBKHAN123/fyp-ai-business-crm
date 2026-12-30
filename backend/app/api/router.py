@@ -1,3 +1,4 @@
+import app.api.appointments as appointments
 from fastapi import APIRouter
 
 from app.api.companies import router as companies_router
@@ -10,6 +11,7 @@ from app.api.interactions import router as interactions_router
 
 api_router = APIRouter()
 api_router.include_router(auth_router)
+api_router.include_router(appointments.router)
 api_router.include_router(intake_router)
 api_router.include_router(review_router)
 api_router.include_router(contacts_router)

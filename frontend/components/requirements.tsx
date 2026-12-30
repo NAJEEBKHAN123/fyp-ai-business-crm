@@ -4,7 +4,8 @@ import type { Lead } from "../lib/api";
 import { FormEvent, useEffect, useState } from "react";
 
 type Note = { kind: "question" | "confirmed"; text: string };
-type Review = { title: string; company: string; inquiry: string; source: string; email: string | null; notes: Note[] };
+type Appointment = { status: "pending"|"confirmed"|"cancelled"; starts_at: string|null; reference: string|null };
+type Review = { appointment?: Appointment|null; can_verify: boolean; title: string; company: string; inquiry: string; source: string; email: string | null; notes: Note[] };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const token = localStorage.getItem("crm_token");
@@ -34,6 +35,24 @@ export function ReviewScreen({ id }: { id: string }) {
       .catch(e => { if (active) setError(e.message); });
     return () => { active = false; };
   }, [path]);
+
+  async function appointmentAction(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!review?.appointment || busy) return;
+    const cancel = review.appointment.status === "confirmed";
+    if (cancel && !window.confirm("Record the cancellation in CRM? This does not cancel the provider booking.")) return;
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy("appointment");
+    setError("");
+    try {
+      if (!cancel) fields.starts_at = new Date(String(fields.starts_at)).toISOString();
+      const appointment = await request<Appointment>(path + "/appointment/" + (cancel ? "cancel" : "confirm"), {
+        method: "POST", body: cancel ? undefined : JSON.stringify(fields),
+      });
+      setReview({...review, appointment});
+    } catch (e) {setError(e instanceof Error ? e.message : "Unable to update appointment.");}
+    finally {setBusy("");}
+  }
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -73,6 +92,20 @@ export function ReviewScreen({ id }: { id: string }) {
         <h2 className="my-1 text-xl font-bold tracking-tight">{review.title}</h2>
         <p className="text-slate-600">{review.company} {review.email && <a className="text-blue-700 hover:underline" href={"mailto:" + review.email}>{review.email}</a>}</p>
       </header>
+      {review.appointment && <section className="rounded-xl border border-blue-200 p-5">
+        <h3 aria-live="polite" className="text-lg font-semibold">Consultation · {review.appointment.status}</h3>
+        {review.appointment.starts_at && <p className="mt-2">{new Date(review.appointment.starts_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"long"})} · {review.appointment.reference}</p>}
+        {review.appointment.status === "pending" && <p className="mt-2 text-slate-600">No slot confirmed. An administrator or reviewer must verify the booking against the provider or client email.</p>}
+        {review.can_verify && review.appointment.status !== "cancelled" && <form onSubmit={appointmentAction} className="mt-4 grid gap-4 [&_input]:block [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:p-2">
+          {review.appointment.status === "pending" && <>
+            <label>Verified through<select name="provider" className="ml-2 rounded-lg border p-2"><option>Email</option><option>Calendly</option><option>TidyCal</option></select></label>
+            <label>Attendee email from confirmation<input name="email" type="email" required/></label>
+            <label>Booking ID or email message ID<input name="reference" required minLength={3} maxLength={150}/></label>
+            <label>Confirmed time ({Intl.DateTimeFormat().resolvedOptions().timeZone})<input name="starts_at" type="datetime-local" required min={new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16)}/></label>
+          </>}
+          <button disabled={!!busy} className="rounded-lg bg-blue-700 p-3 font-semibold text-white disabled:opacity-50">{review.appointment.status === "pending" ? "Record verified booking" : "Record cancellation"}</button>
+        </form>}
+      </section>}
       <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-4">
         <h3 className="font-semibold text-blue-900">Original inquiry</h3>
         <blockquote className="my-3 whitespace-pre-wrap leading-6">{review.inquiry}</blockquote>

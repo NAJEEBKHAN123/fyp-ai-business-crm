@@ -1,53 +1,39 @@
-import { ProjectInquiry } from "../../components/project-inquiry";
-import Link from "next/link";
 import { PublicSite } from "../../components/public-site";
+import { ProjectInquiry } from "../../components/project-inquiry";
 
-export const metadata = { title: "Contact | AI Business CRM" };
-
-const reportTips = [
-  ["Where were you?", "Include the page or feature, such as the lead list or sign-in screen."],
-  ["What did you do?", "Describe the steps you took just before the issue appeared."],
-  ["What did you expect?", "Tell us what you thought would happen and what happened instead."],
-  ["What device did you use?", "For visual issues, include your browser and approximate screen size."],
-];
+export const metadata = {
+  title: "Contact | Northline Studio",
+  description: "Send Northline Studio a project inquiry or request a consultation about your website, mobile app or custom software.",
+};
 
 export default function ContactPage() {
   return (
-    <PublicSite activePath="/contact">
-      <main className="bg-[#faf9f5] text-[#142e49]">
-        <ProjectInquiry />
-        <section className="border-b border-[#dbe4ec]">
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:px-8 md:py-24 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
-            <div>
-              <p className="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[.2em] text-blue-800"><span className="h-px w-8 bg-blue-700" /> Contact the project</p>
-              <h2 className="max-w-3xl font-serif text-5xl leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-7xl">Your feedback can make the next version <em className="text-blue-800">clearer.</em></h2>
-              <p className="mt-7 max-w-xl text-lg leading-8 text-[#4d6174]">AI Business CRM is a final-year project prototype. Share a reproducible issue or an idea for improving how software teams manage client inquiries.</p>
-            </div>
-            <aside className="border-l-2 border-blue-600 py-2 pl-6 sm:pl-8">
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-blue-800">Public project feedback</p>
-              <h2 className="mt-3 font-serif text-3xl">Use GitHub Issues</h2>
-              <p className="mt-3 leading-7 text-[#566c80]">Use an issue to report a problem or suggest an improvement. GitHub feedback is public and does not create a sales lead.</p>
-              <a href="https://github.com/NAJEEBKHAN123/fyp-ai-business-crm/issues" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-md bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">Open project issues <span aria-hidden="true">↗</span></a>
-              <p className="mt-3 text-xs leading-5 text-[#718296]">GitHub issues are public. Do not include passwords, private customer data, or account information.</p>
-            </aside>
+    <PublicSite>
+      <div className="bg-linear-to-b from-[#edf4ff] via-white to-white font-sans text-[#0a2041]">
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:py-16">
+          <header className="mb-9 text-center">
+            <p className="text-xs font-bold uppercase tracking-[.19em] text-blue-700">Contact Northline Studio</p>
+            <h1 className="mt-4 text-5xl font-semibold leading-tight tracking-tighter sm:text-7xl">Let’s <em className="font-serif font-normal text-blue-600">talk.</em></h1>
+            <p className="mx-auto mt-3 max-w-xl text-lg leading-7 text-slate-600">Share an idea, ask a question or arrange a call with the studio.</p>
+          </header>
+          <ProjectInquiry/>
+        </div>
+        <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
+          <div className="border-t border-blue-100 pt-12">
+            <h2 className="text-4xl font-semibold tracking-tighter sm:text-5xl">What happens <em className="font-serif font-normal text-blue-600">next?</em></h2>
+            <ol className="mt-9 grid gap-8 md:grid-cols-3">
+              {[
+                ["We read your brief","We look at your goals, who will use the product and any deadlines you’ve shared."],
+                ["We reply by email","We’ll ask about anything that’s unclear and suggest a call if it would help."],
+                ["You decide how to proceed","If the project is a fit, we’ll outline the scope, estimated cost and timing for you to review before work starts."],
+              ].map(([title,copy],i)=><li key={title} className="flex gap-4">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-50 font-mono text-sm text-blue-700">0{i+1}</span>
+                <div><h3 className="pt-2 text-xl font-semibold tracking-tight">{title}</h3><p className="mt-2 leading-7 text-slate-600">{copy}</p></div>
+              </li>)}
+            </ol>
           </div>
         </section>
-        <section className="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-24">
-          <div className="grid gap-8 md:grid-cols-[.8fr_1.2fr] md:items-end">
-            <div><p className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-blue-800">Help us understand</p><h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">A useful report can be short.</h2></div>
-            <p className="max-w-xl leading-7 text-[#566c80] md:justify-self-end">You do not need technical logs. A few concrete details help the project team understand what happened and decide what to improve.</p>
-          </div>
-          <ol className="mt-10 grid border-y border-[#cfdbe5] sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:divide-[#dbe4ec]">
-            {reportTips.map(([title, detail], i) => <li key={title} className="border-b border-[#dbe4ec] py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0 [&:nth-child(n+3)]:border-0"><span className="font-mono text-xs font-semibold text-blue-800">0{i + 1}</span><h3 className="mt-3 font-serif text-2xl">{title}</h3><p className="mt-2 text-sm leading-6 text-[#5c7084]">{detail}</p></li>)}
-          </ol>
-        </section>
-        <section className="border-y border-[#dbe4ec] bg-white">
-          <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-2 md:px-8 md:py-16">
-            <article><p className="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Have an improvement idea?</p><h2 className="mt-3 font-serif text-3xl">Tell us about the task</h2><p className="mt-3 max-w-lg leading-7 text-[#566c80]">Explain what you were trying to accomplish and what information would have helped. This is more useful than requesting a feature without its context.</p></article>
-            <article className="md:border-l md:border-[#dbe4ec] md:pl-8"><p className="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Want to learn more?</p><h2 className="mt-3 font-serif text-3xl">Explore the project</h2><p className="mt-3 max-w-lg leading-7 text-[#566c80]">See what the current CRM can do, or read how the proposed client workflow could develop.</p><div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold text-blue-800"><Link href="/features" className="underline decoration-blue-300 underline-offset-4">Current features →</Link><Link href="/workflow" className="underline decoration-blue-300 underline-offset-4">Proposed workflow →</Link></div></article>
-          </div>
-        </section>
-      </main>
+      </div>
     </PublicSite>
   );
 }

@@ -1,3 +1,4 @@
+from app.api.appointments import Appointment
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -24,6 +25,7 @@ class IntakeReceipt(Base):
 
 class Inquiry(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    consultation: bool = False
     submission_id: UUID
     name: str = Field(min_length=1, max_length=160)
     company: str = Field(min_length=1, max_length=160)
@@ -44,9 +46,12 @@ def submit_inquiry(payload: Inquiry, db: Session = Depends(get_db)):
                 db.add(company)
                 db.flush()
             contact = Contact(company_id=company.id, full_name=payload.name, email=str(payload.email))
-            lead = Lead(company_id=company.id, title=f"Website inquiry: {payload.company}", original_inquiry=payload.message)
+            kind = "Consultation" if payload.consultation else "Website inquiry"
+            lead = Lead(company_id=company.id, title=f"{kind}: {payload.company}", original_inquiry=payload.message)
             db.add_all([contact, lead])
             db.flush()
+            if payload.consultation:
+                db.add(Appointment(lead_id=lead.id, contact_id=contact.id))
             db.add(IntakeReceipt(submission_id=key, lead_id=lead.id, contact_id=contact.id))
             db.commit()
             break

@@ -1,3 +1,5 @@
+from app.api.appointments import Appointment, details
+from app.models.user import UserRole
 import json
 from urllib.request import Request, urlopen
 from urllib.error import URLError
@@ -40,12 +42,15 @@ def existing(db, lead_id):
 
 
 @router.get("/{lead_id}/review")
-def review(lead_id: int, db: Session = Depends(get_db)):
+def review(lead_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
     lead = existing(db, lead_id)
     receipt = db.scalar(select(IntakeReceipt).where(IntakeReceipt.lead_id == lead_id))
     contact = db.get(Contact, receipt.contact_id) if receipt else None
     notes = db.scalars(select(ReviewNote).where(ReviewNote.lead_id == lead_id).order_by(ReviewNote.id))
-    return {"title": lead.title, "company": lead.company.name, "inquiry": lead.original_inquiry,
+    appointment = db.get(Appointment, lead_id)
+    return {"appointment": details(appointment) if appointment else None,
+            "can_verify": user.role in (UserRole.ADMIN, UserRole.REVIEWER),
+            "title": lead.title, "company": lead.company.name, "inquiry": lead.original_inquiry,
             "source": "Website form" if receipt else "Staff workspace", "email": contact.email if contact else None,
             "notes": [{"kind": n.kind, "text": n.text} for n in notes]}
 
